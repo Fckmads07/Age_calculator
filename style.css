@@ -2,8 +2,10 @@ body{
     margin: 0;
     padding: 20px;
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    background: url('/Age_calculator/forest-landscape-photography-wallpaper-4k-na7q.jpg') no-repeat ;
+    background: url('forest-landscape-photography-wallpaper-4k-na7q.jpg') no-repeat center;
     background-size: cover;
+    min-height: 100vh;
+    box-sizing: border-box;
 
 }
 .container{
@@ -60,4 +62,22 @@ button:hover{
     font-weight: bold;
     color: white;
     font-style: italic;
+}
+
+button:focus-visible,
+input:focus-visible{
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+#result{
+    text-align: center;
+    text-shadow: 1px 1px 3px black; /* keeps white text readable on the photo */
+}
+@media (max-width: 480px){
+    .container{
+        margin-top: 40px;
+    }
+    h1{
+        font-size: 28px;
+    }
 }
