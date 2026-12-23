@@ -3,23 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Age calculator</title>
+    <title>Age Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-
 </head>
 <body>
-    <div class="container">
-        <h1>Age Calculator</h1>
-        <form class="form" id="age-form" novalidate>
-            <label for="birthday">Enter your birth date:</label>
-            <input type="date" id="birthday" name="birthday" required>
-            <button id="btn" type="submit">Calculate Age</button>
-            <p id="result" role="status" aria-live="polite"></p>
-        </form>
-        
-    </div>
+    <canvas id="solar-canvas" aria-hidden="true"></canvas>
+
+    <main class="app" id="app">
+        <header class="hero">
+            <h1>Age Calculator</h1>
+            <p class="tagline">Your age is the number of orbits Earth has made around the Sun since you were born.</p>
+        </header>
+
+        <section class="hud" aria-label="Age readout and birth date form">
+            <p id="result" class="message" role="status" aria-live="polite"></p>
+
+            <div id="readout" class="readout" hidden>
+                <div class="age-hero">
+                    <span class="age-number" id="age-number">0</span>
+                    <div class="age-meta">
+                        <span class="age-unit" id="age-unit">years old</span>
+                        <span class="age-sub" id="age-sub">orbits completed around the Sun</span>
+                    </div>
+                </div>
+
+                <dl class="stats" id="stats">
+                    <div class="stat">
+                        <dt>Beyond full years</dt>
+                        <dd id="stat-extra">-</dd>
+                    </div>
+                    <div class="stat">
+                        <dt>Total days lived</dt>
+                        <dd id="stat-total-days">-</dd>
+                    </div>
+                    <div class="stat">
+                        <dt>Next birthday</dt>
+                        <dd id="stat-next-bday">-</dd>
+                        <dd class="stat-note" id="stat-bday-note" hidden></dd>
+                    </div>
+                </dl>
+
+                <div class="decade-legend" id="decade-legend" aria-label="Spiral decade colors"></div>
+            </div>
+
+            <form class="form" id="age-form" novalidate>
+                <label for="birthday">Enter your birth date</label>
+                <div class="controls">
+                    <input type="date" id="birthday" name="birthday" required>
+                    <button id="btn" type="submit">Calculate Age</button>
+                </div>
+            </form>
+        </section>
+    </main>
 
     <script src="main.js"></script>
-    
 </body>
 </html>
